@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if borrow %}Edit{% else %}Add{% endif %} Borrow Record{% endblock %}
+
+{% block content %}
+<h2>{% if borrow %}Edit{% else %}Add New{% endif %} Borrow Record</h2>
+
+<form method="post">
+    {% csrf_token %}
+    
+    <div class="form-group">
+        <label for="book_id">Book *</label>
+        <select id="book_id" name="book_id" required>
+            <option value="">-- Select Book --</option>
+            {% for book in books %}
+                <option value="{{ book.id }}" {% if borrow.book_id == book.id %}selected{% endif %}>
+                    {{ book.title }} (by {{ book.author.author_name }})
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+    
+    <div class="form-group">
+        <label for="member_id">Member *</label>
+        <select id="member_id" name="member_id" required>
+            <option value="">-- Select Member --</option>
+            {% for member in members %}
+                <option value="{{ member.id }}" {% if borrow.member_id == member.id %}selected{% endif %}>
+                    {{ member.name }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+    
+    <div class="form-group">
+        <label for="borrow_date">Borrow Date *</label>
+        <input type="date" id="borrow_date" name="borrow_date" 
+               value="{{ borrow.borrow_date|date:'Y-m-d'|default:'' }}" required>
+    </div>
+    
+    <div class="form-group">
+        <label for="return_date">Return Date (leave empty if not returned yet)</label>
+        <input type="date" id="return_date" name="return_date" 
+               value="{% if borrow.return_date %}{{ borrow.return_date|date:'Y-m-d' }}{% endif %}">
+    </div>
+    
+    <div class="actions">
+        <button type="submit" class="btn btn-success">{% if borrow %}Update{% else %}Create{% endif %}</button>
+        <a href="{% url 'borrow_list' %}" class="btn">Cancel</a>
+    </div>
+</form>
+{% endblock %}

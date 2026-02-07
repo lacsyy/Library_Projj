@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Libraries{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+    <h2>Libraries</h2>
+    <a href="{% url 'library_create' %}" class="btn btn-success">+ Add Library</a>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Location</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for library in libraries %}
+        <tr>
+            <td>{{ library.id }}</td>
+            <td>{{ library.name }}</td>
+            <td>{{ library.location }}</td>
+            <td>
+                <div class="actions">
+                    <a href="{% url 'library_update' library.pk %}" class="btn">Edit</a>
+                    <a href="{% url 'library_delete' library.pk %}" class="btn btn-danger">Delete</a>
+                </div>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4" style="text-align: center;">No libraries found. <a href="{% url 'library_create' %}">Add one now</a>.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

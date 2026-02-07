@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Library Management System{% endblock %}
+
+{% block content %}
+<h2>Welcome to the Library Management System</h2>
+
+<div class="stats">
+    <div class="stat-card">
+        <h3>Total Libraries</h3>
+        <div class="number">{{ total_libraries }}</div>
+    </div>
+    <div class="stat-card">
+        <h3>Total Books</h3>
+        <div class="number">{{ total_books }}</div>
+    </div>
+    <div class="stat-card">
+        <h3>Total Members</h3>
+        <div class="number">{{ total_members }}</div>
+    </div>
+    <div class="stat-card">
+        <h3>Total Authors</h3>
+        <div class="number">{{ total_authors }}</div>
+    </div>
+    <div class="stat-card">
+        <h3>Active Borrows</h3>
+        <div class="number">{{ active_borrows }}</div>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Quick Actions</h3>
+    <p style="margin: 1rem 0;">Get started by managing your library data:</p>
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        <a href="{% url 'library_create' %}" class="btn">Add Library</a>
+        <a href="{% url 'author_create' %}" class="btn">Add Author</a>
+        <a href="{% url 'member_create' %}" class="btn">Add Member</a>
+        <a href="{% url 'book_create' %}" class="btn">Add Book</a>
+        <a href="{% url 'borrow_create' %}" class="btn">Create Borrow Record</a>
+    </div>
+</div>
+{% endblock %}
